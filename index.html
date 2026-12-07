@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отправка письма</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #f3f5f7; color: #17202a; }
+    main { max-width: 680px; margin: 48px auto; padding: 0 20px; }
+    .card { background: white; border-radius: 14px; padding: 28px; box-shadow: 0 8px 30px #17202a18; }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    label { display: block; margin: 18px 0 7px; font-weight: 650; }
+    input, textarea { box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid #c8d0d8; border-radius: 8px; font: inherit; }
+    textarea { min-height: 170px; resize: vertical; }
+    input[type=file] { padding: 8px; background: #fafbfc; }
+    button { margin-top: 24px; padding: 11px 20px; border: 0; border-radius: 8px; background: #1769e0; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    button:hover { background: #0e56c0; }
+    small { color: #5c6873; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>Отправить письмо</h1>
+      <form action="/send" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{TOKEN}}">
+
+        <label for="to">Кому</label>
+        <input id="to" name="to" type="email" autocomplete="email" required>
+
+        <label for="subject">Тема</label>
+        <input id="subject" name="subject" type="text" maxlength="998" required>
+
+        <label for="body">Текст письма</label>
+        <textarea id="body" name="body" required></textarea>
+
+        <label for="attachment">Файл</label>
+        <input id="attachment" name="attachment" type="file" required>
+        <small>Максимальный размер файла: 10 МиБ.</small>
+
+        <br>
+        <button type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
